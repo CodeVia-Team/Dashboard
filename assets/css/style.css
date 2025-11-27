@@ -1,0 +1,452 @@
+/* ---------- BASE ---------- */
+:root {
+  --transition: 0.25s ease;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --ff: "Poppins", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body {
+  margin: 0;
+  font-family: var(--ff);
+  display: flex;
+  background: var(--bg);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ---------- THEMES ---------- */
+body.theme-light {
+  --bg:#f6f7fb;
+  --card-bg:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --primary:#4f46e5;
+  --border:#e6e6ee;
+  --glass-border: rgba(0,0,0,0.04);
+  --hover-bg: rgba(0,0,0,0.06);
+  --shadow: 0 6px 24px rgba(15,23,42,0.06);
+}
+
+body.theme-dark {
+  --bg:#0b0f16;
+  --card-bg:#121317;
+  --text:#e6eef8;
+  --muted:#9aa4b2;
+  --primary:#0ea5e9;
+  --border:#20303b;
+  --glass-border: rgba(255,255,255,0.03);
+  --hover-bg: rgba(255,255,255,0.04);
+  --shadow: 0 6px 24px rgba(2,6,23,0.6);
+}
+
+body.theme-midnight {
+  --bg:#071028;
+  --card-bg:#0f1b2b;
+  --text:#d7e3ff;
+  --muted:#99a7c8;
+  --primary:#3b82f6;
+  --border:#13233a;
+  --glass-border: rgba(200,200,255,0.06);
+  --hover-bg: rgba(200,200,255,0.04);
+  --shadow: 0 8px 28px rgba(5,9,25,0.6);
+}
+
+body.theme-neon {
+  --bg:#120016;
+  --card-bg:#1b0022;
+  --text:#ffd8ff;
+  --muted:#f2a6ff;
+  --primary:#d946ef;
+  --border:#3b003f;
+  --glass-border: rgba(255,0,255,0.06);
+  --hover-bg: rgba(255,0,255,0.06);
+  --shadow: 0 8px 28px rgba(30,0,40,0.6);
+}
+
+/* ---------- LAYOUT ---------- */
+.sidebar {
+  width: 260px;
+  padding: 20px 18px;
+  height: 100vh;
+  position: fixed;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  border-right: 1px solid var(--border);
+  z-index: 30;
+  background: var(--card-bg);
+  transition: var(--transition);
+}
+
+.logo {
+  font-weight:800;
+  font-size:22px;
+  color:var(--text);
+}
+.logo span { color: rgba(144,238,255,0.9); font-weight:700; }
+
+.menu { padding: 10px 0; margin:0; }
+.menu li { list-style:none; margin:8px 0; }
+.menu a {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px 14px;
+  color:var(--text);
+  text-decoration:none;
+  border-radius:12px;
+  transition: var(--transition);
+}
+.menu a:hover {
+  transform: translateX(6px);
+  background:var(--hover-bg);
+}
+
+.menu li.active a {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(0,0,0,0));
+  box-shadow: var(--shadow);
+}
+
+/* theme button */
+.toggle-theme { 
+  display:flex; 
+  justify-content:center; 
+  padding: 10px 0; 
+}
+
+#themeIcon {
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* main area */
+.content {
+  margin-left: 280px;
+  padding: 30px;
+  width: calc(100% - 280px);
+  min-height:100vh;
+  transition: var(--transition);
+}
+
+/* ---------- CARDS ---------- */
+.cards {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap:18px;
+  margin-bottom:22px;
+}
+
+.card {
+  padding:18px;
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  border:1px solid var(--glass-border);
+}
+
+.card h3 {
+  margin: 0 0 8px 0;
+  font-size:14px;
+  text-transform:uppercase;
+}
+
+/* ---------- CHARTS ---------- */
+.charts-row {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap:20px;
+}
+
+.chartBox {
+  padding:18px;
+  border-radius: var(--radius-md);
+}
+
+.chartBox canvas {
+  width:100% !important;
+  height:300px !important;
+}
+
+/* ---------- ANALYTICS GRID (SIDE-BY-SIDE CHARTS) ---------- */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+
+/* ---------- HAMBURGER ---------- */
+.hamburger {
+  display: none;
+  position: fixed;
+  left: 15px;
+  top: 15px;
+  z-index: 50;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 20px;
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.hamburger i {
+  font-size: 22px;
+}
+
+/* ----------- USER TABLE MODERN UI ----------- */
+.tableWrapper {
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+.userTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  padding: 12px;
+}
+
+.userTable thead th {
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.userTable tbody tr {
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.userTable tbody tr:hover {
+  transform: translateY(-3px);
+  background: var(--hover-bg);
+}
+
+.userTable tbody tr td {
+  padding: 16px 18px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* Rounded corners for each row */
+.userTable tbody tr td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.userTable tbody tr td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+/* ----------- BADGE & STATUS ----------- */
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+  text-align: center;
+}
+
+.role-admin {
+  background: rgba(79,70,229,0.15);
+  color: var(--primary);
+}
+.role-manager {
+  background: rgba(14,165,233,0.18);
+  color: #0ea5e9;
+}
+.role-user {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+}
+
+/* Status colors */
+.status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.active {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+}
+
+.status.inactive {
+  background: rgba(239,68,68,0.18);
+  color: #ef4444;
+}
+
+/* ----------- SEARCH + FILTERS ----------- */
+.filters {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass-border);
+}
+
+.searchBox,
+.filterSelect {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+  transition: var(--transition);
+}
+
+.searchBox:focus,
+.filterSelect:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(79,70,229,0.25);
+}
+
+/* Mobile-friendly table spacing */
+@media (max-width: 600px) {
+  .userTable thead {
+    display: none;
+  }
+  .userTable tbody tr {
+    display: block;
+    padding: 12px;
+  }
+  .userTable tbody tr td {
+    display: flex;
+    justify-content: space-between;
+  }
+  .userTable tbody tr td::before {
+    content: attr(data-label);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+
+
+/* show hamburger on mobile */
+@media (max-width: 900px) {
+  .hamburger {
+    display: block;
+  }
+  
+  /* sidebar slide animation */
+  .sidebar {
+    left: -260px;
+  }
+  .sidebar.show {
+    left: 0;
+  }
+
+  .content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Blur background when sidebar opens */
+.sidebar-overlay {
+  display: none;
+}
+.sidebar-overlay.active {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 25;
+}
+
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+
+/* ------- TABLETS (1200px) ------- */
+@media (max-width: 1200px) {
+  .content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+  }
+  .sidebar {
+    width: 240px;
+  }
+}
+
+/* ------- SMALL TABLETS / LARGE MOBILES (900px) ------- */
+@media (max-width: 900px) {
+  .content {
+    margin-left: 0;
+    width: 100%;
+  }
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    height: 100%;
+    transition: var(--transition);
+  }
+  .sidebar.show {
+    left: 0;
+  }
+}
+
+/* ------- MOBILE (700px) ------- */
+@media (max-width: 700px) {
+  .sidebar {
+    width: 230px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .menu a {
+    padding: 10px;
+  }
+}
+
+/* ------- VERY SMALL MOBILE (480px) ------- */
+@media (max-width: 480px) {
+  .card p {
+    font-size: 18px;
+  }
+  .chartBox canvas {
+    height: 220px !important;
+  }
+}
